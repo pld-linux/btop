@@ -6,16 +6,15 @@
 Summary:	Resource monitor showing usage and stats for processor, memory, disks, network and processes
 Summary(pl.UTF-8):	Monitor zasobów pokazujący użycie i statystyki procesora, pamięci, dysków, sieci i procesów
 Name:		btop
-Version:	1.4.6
+Version:	1.4.8
 Release:	1
 License:	Apache v2.0
 Group:		Applications/System
 Source0:	https://github.com/aristocratos/btop/archive/v%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	6e7c9b1fe7e1894d1e66c5557e1abf62
+# Source0-md5:	6b365556519b789db09d98fde3eb8763
 URL:		https://github.com/aristocratos/btop
 BuildRequires:	cmake >= 3.14
 BuildRequires:	gcc-c++ >= 11
-BuildRequires:	libcap-devel
 BuildRequires:	lowdown
 BuildRequires:	ninja
 BuildRequires:	rpmbuild(macros) >= 1.596
@@ -79,8 +78,8 @@ rm -rf $RPM_BUILD_ROOT
 %defattr(644,root,root,755)
 %doc README.md CHANGELOG.md LICENSE
 %attr(755,root,root) %caps(cap_sys_ptrace,cap_net_admin+ep) %{_bindir}/btop
-%{_datadir}/applications/btop.desktop
-%{_datadir}/icons/hicolor/*/apps/btop.*
+%{_desktopdir}/btop.desktop
+%{_iconsdir}/hicolor/*/apps/btop.*
 %dir %{_datadir}/btop
 %dir %{_datadir}/btop/themes
 %{_datadir}/btop/themes/*.theme
